@@ -1,0 +1,9 @@
+/.work/
+**/build/
+**/__pycache__/
+**/firmware_recovery_*/
+**/portable_firmware/
+*.log
+*.bin
+*.elf
+*.zip

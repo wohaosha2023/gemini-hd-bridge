@@ -1,0 +1,97 @@
+menu "Gemini HD Bridge"
+
+config GEMINI_FAST_STALL_US
+    int "Valid USB input stall before fast recovery (us)"
+    range 5000 100000
+    default 10000
+
+config GEMINI_NEUTRAL_STALL_US
+    int "Valid USB input stall before neutral latch (us)"
+    range 10000 250000
+    default 25000
+
+config GEMINI_FAST_RECOVERY_VERIFY_US
+    int "Fast endpoint recovery verification window (us)"
+    range 5000 100000
+    default 20000
+
+config GEMINI_DEVICE_REOPEN_VERIFY_US
+    int "Device reopen verification window (us)"
+    range 10000 250000
+    default 50000
+
+config GEMINI_FULL_REBUILD_MAX_MS
+    int "Full USB rebuild maximum recovery time (ms)"
+    range 500 10000
+    default 2000
+
+config GEMINI_BLE_SUB_RESTORE_TIMEOUT_MS
+    int "Bonded BLE subscription restore delay (ms)"
+    range 0 1000
+    default 100
+
+config GEMINI_BLE_TX_START_TIMEOUT_MS
+    int "BLE TX progress start timeout (ms)"
+    range 20 2000
+    default 100
+
+config GEMINI_BLE_RECONNECT_TIMEOUT_MS
+    int "BLE soft reconnect timeout (ms)"
+    range 100 10000
+    default 1000
+
+config GEMINI_BLE_MIN_TX_INTERVAL_US
+    int "Minimum interval between BLE HID notifications (us)"
+    range 7500 30000
+    default 8000
+
+config GEMINI_BLE_PIPELINE_TIMEOUT_MS
+    int "BLE GATT notification completion timeout (ms)"
+    range 30 1000
+    default 120
+
+config GEMINI_BLE_CONGESTION_TIMEOUT_MS
+    int "Continuous BLE congestion before proactive reconnect (ms)"
+    range 30 1000
+    default 120
+
+config GEMINI_BLE_SUPERVISION_TIMEOUT_MS
+    int "Requested BLE link supervision timeout (ms)"
+    range 100 2000
+    default 500
+
+config GEMINI_GATT_SCHEMA_VERSION
+    int "GATT/HID schema version"
+    range 1 65535
+    default 1
+
+config GEMINI_USB_FIRST_INPUT_TIMEOUT_MS
+    int "First valid USB input deadline (ms)"
+    range 20 1000
+    default 100
+
+config GEMINI_USB_CANCEL_TIMEOUT_MS
+    int "USB teardown deadline before reset (ms)"
+    range 20 1000
+    default 100
+
+config GEMINI_BLE_NO_PROGRESS_TIMEOUT_MS
+    int "Continuous BLE TX failure before controlled reconnect (ms)"
+    range 100 2000
+    default 250
+
+config GEMINI_DEBUG_FAULT_INJECTION
+    bool "Enable Gemini BLE fault injection and internal tests"
+    default n
+    help
+        Adds serial fault/test commands for development builds. Keep disabled
+        in Release builds; disabled builds contain no fault-injection branches.
+
+config GEMINI_USB_FAULT_INJECTION
+    bool "Enable Gemini USB/OUT fault injection and internal tests"
+    default n
+    help
+        Adds USB Owner fault commands and B2 internal tests. Keep disabled in
+        Release builds; disabled builds contain no injection branches.
+
+endmenu
