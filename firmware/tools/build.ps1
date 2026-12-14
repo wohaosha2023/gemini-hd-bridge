@@ -5,7 +5,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
-$buildRoot = "$env:USERPROFILE/esp/builds/gemini-recovery-$Variant"
+$buildRoot = "$env:USERPROFILE/esp/builds/gemini-hd-bridge-$Variant"
 $pythonEnv = Get-ChildItem -LiteralPath "$ToolsPath/python_env" -Directory |
     Where-Object Name -Like 'idf5.5_py*_env' | Select-Object -First 1
 if (!$pythonEnv) { throw "ESP-IDF Python environment missing: $ToolsPath" }
