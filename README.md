@@ -28,3 +28,5 @@ Windows 主机回归测试需要 Python 和 Zig，运行 `python firmware/tests/
 - [firmware/tests](firmware/tests) 包含 USB 主机回归测试。
 - [firmware/tools](firmware/tools) 包含构建脚本。
 - [docs](docs) 包含硬件、接收器协议和历史设计资料。legacy 文档仅记录旧版行为。
+
+重装后从 [开发交接与下一步](HANDOFF.md) 继续。
